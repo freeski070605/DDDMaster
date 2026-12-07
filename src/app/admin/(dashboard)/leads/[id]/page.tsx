@@ -54,7 +54,8 @@ export default async function AdminLeadDetailPage({
             <Info label="Submitted form" value={lead.submittedFormName || "Event Inquiry Form"} />
             <Info label="Source" value={lead.source || "Divine Decor Website"} />
           </div>
-          <div className="mt-6 rounded-[1.5rem] bg-white/75 p-5 ring-1 ring-[color:var(--border)]">
+          {lead.crmTagsAdded?.length ? (
+            <div className="mt-6 rounded-[1.5rem] bg-white/75 p-5 ring-1 ring-[color:var(--border)]">
               <p className="text-sm uppercase tracking-[0.18em] text-[color:var(--muted-foreground)]">
                 CRM tags added
               </p>
