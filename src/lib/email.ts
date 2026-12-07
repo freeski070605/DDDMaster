@@ -43,7 +43,7 @@ export async function sendInquiryEmails({
   const results = await Promise.allSettled(messages.map(async ({ kind, ...message }) => {
     const { data, error } = await client.emails.send(message);
     if (error || !data?.id) {
-      throw new Error(`${kind}: ${error?.name ?? "missing message ID"}`);
+      throw new Error(`${kind}: ${error?.name ?? "missing message ID"}${error?.message ? ` — ${error.message}` : ""}`);
     }
     console.info("[inquiry-email] accepted by Resend", { kind, messageId: data.id });
   }));
